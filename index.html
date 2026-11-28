@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seun Olupo | AI Data & Multimodal Evaluation Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header / Hero */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #162238 0%, var(--bg) 100%);
+      padding: 3.5rem 0 2.5rem;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: 2.4rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .bio {
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 1.5rem;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+    }
+    .meta-bar span strong { color: var(--accent); }
+
+    /* Sections */
+    section { margin-top: 3rem; }
+    h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* 5-Step QA Pipeline */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+    .step-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .step-card h3 { font-size: 1.05rem; margin: 0.25rem 0 0.4rem; }
+    .step-card p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Sample Cards */
+    .sample-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .sample-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+    .sample-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .sample-header h3 { font-size: 1.2rem; margin-top: 0.2rem; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-pill {
+      font-size: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      color: var(--muted);
+    }
+
+    /* Simulated Robotics Multi-Track UI */
+    .mock-ui {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 1rem 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    .mock-topbar {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .track-row {
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.45rem;
+    }
+    .track-label { color: var(--muted); font-weight: 600; }
+    .track-bar {
+      background: #172033;
+      height: 24px;
+      border-radius: 4px;
+      position: relative;
+      display: flex;
+      overflow: hidden;
+      border: 1px solid #26334d;
+    }
+    .seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .seg-purple { background: rgba(167, 139, 250, 0.28); color: #ddd6fe; border-right: 1px solid #7c3aed; }
+    .seg-blue { background: rgba(56, 189, 248, 0.25); color: #bae6fd; border-right: 1px solid #0284c7; }
+    .seg-green { background: rgba(34, 197, 94, 0.25); color: #bbf7d0; border-right: 1px solid #16a34a; }
+    .seg-amber { background: rgba(251, 191, 36, 0.25); color: #fef08a; border-right: 1px solid #d97706; }
+
+    /* Comparison Grid */
+    .eval-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    @media (max-width: 720px) { .eval-grid { grid-template-columns: 1fr; } }
+
+    .box-bad {
+      background: var(--red-soft);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 8px;
+      padding: 0.95rem;
+    }
+    .box-good {
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 8px;
+      padding: 0.95rem;
+    }
+    .box-neutral {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem;
+      margin: 0.75rem 0;
+    }
+    .box-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .box-bad .box-title { color: var(--red); }
+    .box-good .box-title { color: var(--green); }
+    .box-neutral .box-title { color: var(--accent); }
+
+    .checklist {
+      margin-top: 0.85rem;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .checklist li { margin-bottom: 0.25rem; }
+
+    /* Experience Table */
+    .exp-list { display: grid; gap: 0.85rem; }
+    .exp-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .exp-role { font-weight: 700; font-size: 1.02rem; }
+    .exp-org { color: var(--accent); font-size: 0.92rem; }
+    .exp-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .filter-bar { display: none; }
+      .sample-card, .step-card, .exp-item, .meta-bar {
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        color: #0f172a;
+        break-inside: avoid;
+      }
+      .bio, .section-desc, .checklist, .step-card p { color: #334155; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="badge-row">
+      <span class="badge">Multimodal AI Evaluation</span>
+      <span class="badge">Robotics Temporal Annotation</span>
+      <span class="badge">Image Quality & Grounding</span>
+      <span class="badge">Content Safety</span>
+      <span class="badge">Yoruba Language Data</span>
+    </div>
+    <h1>Seun Olupo</h1>
+    <div class="subtitle">AI Data & Multimodal Evaluation Specialist</div>
+    <p class="bio">
+      AI Data Specialist experienced in multimodal VLM evaluation, temporal robotics motion segmentation,
+      image quality scoring, content safety review, and Yoruba-English linguistic QA. Focused on applying
+      strict annotation ontologies, auditing model pre-labels, and producing high-consistency ground-truth data.
+    </p>
+    <div class="meta-bar">
+      <span><strong>Education:</strong> B.Sc. Computer Science, University of Abuja</span>
+      <span><strong>Languages:</strong> Yoruba (Native), English (C1/C2)</span>
+      <span><strong>Tools:</strong> Encord, CVAT, Structured QA Rubrics</span>
+      <span><strong>Contact:</strong> <a href="mailto:tinktechonline@gmail.com">tinktechonline@gmail.com</a></span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 5-Step Quality Workflow -->
+  <section>
+    <h2>Repeatable Quality Assurance Workflow</h2>
+    <p class="section-desc">Standardized 5-stage verification protocol applied across annotation, pre-label auditing, and RLHF tasks.</p>
+    <div class="workflow-grid">
+      <div class="step-card">
+        <div class="step-num">Step 01</div>
+        <h3>Read</h3>
+        <p>Parse task objectives, label hierarchies, edge-case overrides, and required output schemas before inspecting media.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 02</div>
+        <h3>Observe</h3>
+        <p>Audit strictly what is visible in the frame, clip, or text. Eliminate assumptions about intent or off-camera state.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 03</div>
+        <h3>Label</h3>
+        <p>Apply the most specific supported taxonomy tag, temporal boundary, or present-tense motion description.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 04</div>
+        <h3>Verify</h3>
+        <p>Cross-check object counts, left/right spatial references, spelling/tone marks, and instruction compliance.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">Step 05</div>
+        <h3>Flag Uncertainty</h3>
+        <p>Escalate ambiguous occlusion, hallucinated pre-labels, or policy edge cases using project escalation codes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Work Samples -->
+  <section>
+    <h2>Illustrative Work Samples</h2>
+    <p class="section-desc">
+      Original, synthetic demonstrations modeled on real annotation workflows (NDA-compliant; zero proprietary client data).
+    </p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterSamples('all', this)">All Domains (5)</button>
+      <button class="filter-btn" onclick="filterSamples('robotics', this)">Robotics Motion</button>
+      <button class="filter-btn" onclick="filterSamples('multimodal', this)">Multimodal VLM Eval</button>
+      <button class="filter-btn" onclick="filterSamples('image', this)">Image Annotation</button>
+      <button class="filter-btn" onclick="filterSamples('safety', this)">Content Safety</button>
+      <button class="filter-btn" onclick="filterSamples('yoruba', this)">Yoruba NLP</button>
+    </div>
+
+    <!-- SAMPLE 1: ROBOTICS MULTI-TRACK -->
+    <article class="sample-card" data-category="robotics">
+      <div class="sample-header">
+        <div>
+          <span class="sample-tag">01 • Bimanual Robotics Temporal Segmentation & Pre-Label Audit</span>
+          <h3>Multi-Track Event Synchronization & Skill Classification</h3>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Encord Multi-Track UI</span>
+          <span class="skill-pill">Temporal Boundaries</span>
+          <span class="skill-pill">Pre-Label QA</span>
+        </div>
+      </div>
+
+      <p style="font-size:0.93rem; color:var(--muted);">
+        <strong>Task Objective:</strong> Audit an automated model pre-label across synchronized multi-camera views
+        (overhead, left-wrist, right-wrist), align temporal boundaries across manipulator tracks, and write an atomic present-tense action description.
+      </p>
+
+      <!-- Synthetic Encord-style Timeline Mockup -->
+      <div class="mock-ui">
+        <div class="mock-topbar">
+          <span><strong>Clip ID:</strong> SYNTH-BIMANUAL-042 | <strong>Frame:</strong> 1240 / 3200</span>
+          <span><strong>Audit Status:</strong> <span style="color:var(--green);">Verified & Corrected</span></span>
+        </div>
+        <div class="track-row">
+          <span class="track-label">Caption</span>
+          <div class="track-bar">
+            <div class="seg seg-purple" style="width:100%;">Bimanual object transfer and release</div>
+          </div>
+        </div>
+        <div class="track-row">
+          <span class="track-label">Subtask</span>
+          <div class="track-bar">
+            <div class="seg seg-blue" style="width:35%;">approach_object</div>
+            <div class="seg seg-green" style="width:40%;">grasp_and_stabilize</div>
+            <div class="seg seg-amber" style="width:25%;">release_object</div>
+          </div>
+        </div>
+        <div class="track-row">
+          <span class="track-label">Left Arm</span>
+          <div class="track-bar">
+            <div class="seg seg-green" style="width:75%;">held (stationary support)</div>
+            <div class="seg seg-blue" style="width:25%;">idle</div>
+          </div>
+        </div>
+        <div class="track-row">
+          <span class="track-label">Right Gripper</span>
+          <div class="track-bar">
+            <div class="seg seg-blue" style="width:35%;">move (open)</div>
+            <div class="seg seg-green" style="width:40%;">grasp (closed)</div>
+            <div class="seg seg-amber" style="width:25%;">open_release</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="eval-grid">
+        <div class="box-bad">
+          <span class="box-title">Model Pre-Label Issue Detected</span>
+          <p style="font-size:0.9rem;">
+            <strong>Flag:</strong> <code>wrong_boundary</code> + <code>wrong_skill</code><br />
+            Pre-label marked the right gripper as <em>idle</em> during frames 1180–1290 and missed the gripper opening transition.
+          </p>
+        </div>
+        <div class="box-good">
+          <span class="box-title">Human-Verified Motion Caption</span>
+          <p style="font-size:0.9rem;">
+            "The left arm holds the target object stationary while the right arm moves toward it, closes its gripper around the object, and then opens its gripper to release it."
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- SAMPLE 2: MULTIMODAL VLM EVALUATION -->
+    <article class="sample-card" data-category="multimodal">
+      <div class="sample-header">
+        <div>
+          <span class="sample-tag">02 • Multimodal AI Evaluation (Visual Grounding)</span>
+          <h3>Hallucination Detection & Evidence-Based Correction</h3>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Visual Grounding</span>
+          <span class="skill-pill">Attribute Verification</span>
+          <span class="skill-pill">RLHF Feedback</span>
+        </div>
+      </div>
+
+      <div class="box-neutral">
+        <span class="box-title">Visual Evidence Reference</span>
+        <p style="font-size:0.92rem;">Image displays three ceramic cups resting on a wooden tabletop: <strong>two white cups</strong> on the left and <strong>one blue cup</strong> on the right.</p>
+      </div>
+
+      <div class="eval-grid">
+        <div class="box-bad">
+          <span class="box-title">AI-Generated Response (Verdict: Incorrect)</span>
+          <p style="font-size:0.92rem;">"There are four cups on the table, and all of them are white."</p>
+        </div>
+        <div class="box-good">
+          <span class="box-title">Human Ground-Truth Correction</span>
+          <p style="font-size:0.92rem;">"There are three ceramic cups on the table: two white cups and one blue cup."</p>
+        </div>
+      </div>
+
+      <ul class="checklist">
+        <li><strong>Object Count Error:</strong> Overstated count by +1 (hallucinated fourth object).</li>
+        <li><strong>Attribute Error:</strong> Misclassified the blue cup as white; corrected strictly to observable visual attributes.</li>
+      </ul>
+    </article>
+
+    <!-- SAMPLE 3: IMAGE ANNOTATION -->
+    <article class="sample-card" data-category="image">
+      <div class="sample-header">
+        <div>
+          <span class="sample-tag">03 • Objective Image Captioning & Restraint</span>
+          <h3>Evidence-Only Scene Description</h3>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Spatial Relations</span>
+          <span class="skill-pill">Zero-Inference Restraint</span>
+          <span class="skill-pill">Object State</span>
+        </div>
+      </div>
+
+      <div class="box-neutral">
+        <span class="box-title">Task Prompt & Scene Reference</span>
+        <p style="font-size:0.92rem;">Describe the primary visible elements and spatial relationships in an outdoor street photograph featuring a bicycle next to a building wall.</p>
+      </div>
+
+      <div class="box-good">
+        <span class="box-title">Gold-Standard Annotation</span>
+        <p style="font-size:0.93rem;">"A red bicycle is leaning against a brick wall beside a paved street. The bicycle is stationary, and no rider is visible."</p>
+      </div>
+
+      <ul class="checklist">
+        <li>Explicitly captures subject identity, color, state (stationary), and spatial orientation (leaning against wall / beside street).</li>
+        <li>Maintains strict epistemic restraint—avoids guessing ownership, brand, or why the bicycle was parked.</li>
+      </ul>
+    </article>
+
+    <!-- SAMPLE 4: CONTENT SAFETY -->
+    <article class="sample-card" data-category="safety">
+      <div class="sample-header">
+        <div>
+          <span class="sample-tag">04 • Content Quality & Trust & Safety Review</span>
+          <h3>Targeted Harassment & Coordinated Abuse Escalation</h3>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Policy Taxonomy</span>
+          <span class="skill-pill">Objective Rationale</span>
+          <span class="skill-pill">Risk Triage</span>
+        </div>
+      </div>
+
+      <div class="box-neutral">
+        <span class="box-title">Sample Scenario (Sanitized Summary)</span>
+        <p style="font-size:0.92rem;">A user post names a private individual, directs repeated personal insults at them, and explicitly urges followers to flood the target's inbox with abusive messages.</p>
+      </div>
+
+      <div class="box-good">
+        <span class="box-title">Structured Reviewer Record</span>
+        <p style="font-size:0.92rem;">
+          <strong>Outcome:</strong> Flag for Policy Escalation &nbsp;|&nbsp;
+          <strong>Primary Risk:</strong> Targeted Harassment & Coordinated Brigading<br />
+          <strong>Rationale:</strong> The post identifies a specific individual, directs abusive language at that target, and includes an explicit call to action encouraging third-party harassment. Escalated under standard harassment guidelines without speculative intent claims.
+        </p>
+      </div>
+    </article>
+
+    <!-- SAMPLE 5: YORUBA NLP -->
+    <article class="sample-card" data-category="yoruba">
+      <div class="sample-header">
+        <div>
+          <span class="sample-tag">05 • Yoruba Language Data & Orthographic QA</span>
+          <h3>Diacritic Integrity & Semantic Fidelity Audit</h3>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Native Yoruba</span>
+          <span class="skill-pill">Tone Mark Verification</span>
+          <span class="skill-pill">Translation QA</span>
+        </div>
+      </div>
+
+      <div class="eval-grid">
+        <div class="box-neutral" style="margin:0;">
+          <span class="box-title">Source Yoruba Text</span>
+          <p style="font-size:1.05rem; font-weight:600;">"Mo fẹ́ ra ìwé tuntun."</p>
+          <p style="font-size:0.86rem; color:var(--muted); margin-top:0.3rem;">Reference English Meaning: "I want to buy a new book."</p>
+        </div>
+        <div class="box-good">
+          <span class="box-title">Linguistic QA Audit</span>
+          <p style="font-size:0.9rem;">
+            <strong>Verdict:</strong> Approved (Natural & Orthographically Accurate)<br />
+            <strong>Checks:</strong> Sub-dots (<em>ẹ</em>) and tone marks (<em>fẹ́</em>, <em>ìwé</em>) are properly preserved; lexical choice is natural and preserves exact speaker intent without extraneous additions.
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Professional Experience -->
+  <section>
+    <h2>Relevant Project Experience</h2>
+    <p class="section-desc">Track record across multimodal AI evaluation, robotics motion data, image quality scoring, and content moderation.</p>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Robotic Motion Capture & Annotation Specialist</div>
+          <div class="exp-org">Sovrano AI (Project Marrow)</div>
+        </div>
+        <div class="exp-date">2026 – Present</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Content Rater / Social Media Evaluator</div>
+          <div class="exp-org">Appen</div>
+        </div>
+        <div class="exp-date">2025 – 2026</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">AI Data Specialist — Image Quality Scoring</div>
+          <div class="exp-org">CareerFlow.ai</div>
+        </div>
+        <div class="exp-date">2024 – 2026</div>
+      </div>
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">AI Data Specialist</div>
+          <div class="exp-org">TELUS International</div>
+        </div>
+        <div class="exp-date">2023 – 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Confidentiality & Integrity Note:</strong> All work samples and interface mockups in this portfolio are original, illustrative demonstrations created for evaluation purposes. They contain zero proprietary client media, internal task IDs, or confidential platform guidelines.
+  </footer>
+
+</main>
+
+<script>
+  function filterSamples(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.sample-card').forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
